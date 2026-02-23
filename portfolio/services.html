@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Monarch Studios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <nav class="fixed top-0 left-0 right-0 z-[100] px-4 md:px-6 py-4 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html"
+                class="text-lg sm:text-xl md:text-xl lg:text-3xl font-900 tracking-tighter cursor-pointer flex items-center gap-2 shrink-0 relative z-[102] no-underline">
+                <img src="assets/logo.png" alt="Monarch Logo"
+                    class="h-6 w-6 sm:h-8 sm:w-8 md:h-8 md:w-8 lg:h-10 lg:w-10 rounded-full object-cover">
+                <span class="whitespace-nowrap"><span class="text-[#E31E24]">MONARCH</span> STUDIOS</span>
+            </a>
+
+            <div
+                class="hidden md:flex md:gap-4 lg:gap-10 text-[10px] md:text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.1em] lg:tracking-[0.2em] text-gray-400 shrink-0">
+                <a href="index.html" class="hover:text-white transition-colors" data-i18n="nav_home">Home</a>
+                <a href="#" class="text-white transition-colors" data-i18n="nav_services">Services</a>
+                <a href="team.html" class="hover:text-white transition-colors" data-i18n="nav_team">Team</a>
+                <a href="blog.html" class="hover:text-white transition-colors" data-i18n="nav_blog">Blog</a>
+                <a href="index.html#testimonials" class="hover:text-white transition-colors"
+                    data-i18n="nav_testimonials">Testimonials</a>
+                <a href="index.html#faq" class="hover:text-white transition-colors" data-i18n="nav_faq">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-2 md:gap-3 shrink-0 relative z-[102]">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()"
+                    class="bg-white/5 border border-white/10 p-2 rounded-full hover:bg-white/10 transition-colors text-white"
+                    aria-label="Toggle Theme">
+                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+
+                <a href="#contact"
+                    class="hidden md:block bg-white text-black md:px-3 md:py-1.5 lg:px-6 lg:py-2.5 rounded-full font-bold text-[10px] lg:text-xs uppercase tracking-widest hover:bg-[#E31E24] hover:text-white transition-all whitespace-nowrap">Book
+                    a call</a>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()"
+                    class="md:hidden bg-white/5 border border-white/10 p-2 rounded-full hover:bg-white/10 transition-colors text-white relative z-[102]"
+                    aria-label="Toggle Menu">
+                    <i id="mobile-menu-icon" data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="absolute top-full left-0 w-full mt-2 bg-[#161616] border border-white/10 rounded-3xl p-6 shadow-2xl origin-top transition-all duration-300 transform scale-y-0 opacity-0 pointer-events-none md:hidden overflow-hidden">
+            <div class="flex flex-col gap-6 text-center w-full">
+                <a href="index.html"
+                    class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                    data-i18n="nav_home">HOME</a>
+                <a href="#"
+                    class="text-xl font-black heading-font tracking-widest text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                    data-i18n="nav_services">SERVICES</a>
+                <a href="team.html"
+                    class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                    data-i18n="nav_team">TEAM</a>
+                <a href="blog.html"
+                    class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                    data-i18n="nav_blog">BLOG</a>
+                <a href="index.html#testimonials"
+                    class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                    data-i18n="nav_testimonials">TESTIMONIALS</a>
+                <a href="index.html#faq"
+                    class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                    data-i18n="nav_faq">FAQ</a>
+                <div class="mt-2 w-full">
+                    <a href="#contact" onclick="toggleMobileMenu()"
+                        class="block text-center bg-white text-black px-8 py-3 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-[#E31E24] hover:text-white transition-all w-full">Book
+                        a call</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-20 md:pb-32 px-4 md:px-6 flex-grow">
+        <section id="services" class="max-w-7xl mx-auto">
+            <div class="mb-10 md:mb-16 text-center">
+                <span class="text-red-500 font-bold uppercase tracking-[0.3em] text-[9px] md:text-[10px]"
+                    data-i18n="services_badge">What we offer</span>
+                <h2 class="heading-font text-4xl md:text-6xl mt-2" data-i18n="services_title">Comprehensive solutions
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base mt-4 max-w-2xl mx-auto">
+                    Transforming businesses with cutting-edge digital services designed to drive growth and innovation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-8" id="service-grid">
+                <!-- Services will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Service Info Modal -->
+    <div id="service-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div
+            class="bg-[#161616] border border-white/10 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+            <!-- Close Button -->
+            <button onclick="closeServiceModal()"
+                class="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center transition-colors z-10">
+                <i data-lucide="x" class="w-5 h-5 text-white"></i>
+            </button>
+
+            <!-- Modal Content -->
+            <div class="p-6 md:p-10">
+                <!-- Service Icon -->
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-red-600/10 rounded-2xl flex items-center justify-center mb-6">
+                    <i id="modal-icon" data-lucide="zap" class="w-8 h-8 md:w-10 md:h-10 text-red-600"></i>
+                </div>
+
+                <!-- Service Title -->
+                <h2 id="modal-title" class="heading-font text-3xl md:text-5xl mb-4 md:mb-6">Service Title</h2>
+
+                <!-- Service Description -->
+                <p id="modal-desc" class="text-gray-400 text-base md:text-lg leading-relaxed mb-6 md:mb-8"></p>
+
+                <!-- Key Features -->
+                <div class="mb-6 md:mb-8">
+                    <h3 class="text-xl md:text-2xl font-bold mb-4">Key Features</h3>
+                    <ul id="modal-features" class="space-y-3">
+                        <!-- Features will be inserted here -->
+                    </ul>
+                </div>
+
+                <!-- What You Get -->
+                <div class="mb-6 md:mb-8">
+                    <h3 class="text-xl md:text-2xl font-bold mb-4">What You Get</h3>
+                    <div id="modal-benefits" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Benefits will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <button
+                    class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-6 rounded-xl transition-colors text-sm md:text-base">
+                    Get Started with <span id="modal-cta-service">This Service</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact" class="bg-black border-t border-white/5 py-12 px-6 md:py-24">
+        <div
+            class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12 text-center md:text-left">
+            <div>
+                <h4 class="text-3xl md:text-4xl font-900 mb-4 tracking-tighter"><span
+                        class="text-red-600">MONARCH</span>STUDIOS
+                </h4>
+                <p class="text-gray-500 max-w-sm mx-auto md:mx-0">Subscribe to our newsletter
+                    for the latest
+                    marketing insights, trends,
+                    and growth strategies.</p>
+
+                <div class="flex gap-6 mt-8 justify-center md:justify-start">
+                    <a href="https://www.linkedin.com/in/monarch-studios-8b0b543b0" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="javascript:void(0)"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10 cursor-default opacity-50">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/monarchstudios10?igsh=eHN1aWNjNjVkNW03" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="javascript:void(0)"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10 cursor-default opacity-50">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+
+                </div>
+            </div>
+            <div
+                class="w-full max-w-md flex flex-col sm:flex-row gap-2 bg-white/5 rounded-2xl p-2 border border-white/10">
+                <input type="text" placeholder="Your email address" id="email-input"
+                    class="bg-transparent flex-1 px-4 py-3 outline-none text-sm text-center sm:text-left">
+                <button
+                    class="bg-white text-black px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest flex-shrink-0">Subscribe</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeServiceModal();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('service-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'service-modal') {
+                closeServiceModal();
+            }
+        });
+
+        const servicesData = {
+            en: [
+                {
+                    id: 0,
+                    title: "Web Development",
+                    desc: "Build stunning, responsive websites with modern frameworks and cutting-edge technologies for seamless user experiences.",
+                    icon: "code",
+                    fullDesc: "Transform your digital presence with custom-built websites that combine stunning design with powerful functionality. We create responsive, fast-loading websites optimized for all devices and search engines.",
+                    features: [
+                        "Custom responsive design tailored to your brand",
+                        "Modern frameworks (React, Next.js, Vue)",
+                        "SEO-optimized architecture",
+                        "Lightning-fast performance",
+                        "Mobile-first approach",
+                        "Cross-browser compatibility"
+                    ],
+                    benefits: [
+                        "Professional online presence",
+                        "Increased user engagement",
+                        "Better search rankings",
+                        "Scalable infrastructure",
+                        "Ongoing support & maintenance",
+                        "Analytics integration"
+                    ]
+                },
+                {
+                    id: 1,
+                    title: "AI Workflow",
+                    desc: "Automate and optimize your business processes with intelligent AI-powered workflows and smart automation solutions.",
+                    icon: "cpu",
+                    fullDesc: "Revolutionize your business operations with AI-powered automation. We design and implement intelligent workflows that reduce manual work, minimize errors, and boost productivity across your organization.",
+                    features: [
+                        "Process automation & optimization",
+                        "Custom AI model integration",
+                        "Intelligent data processing",
+                        "Workflow orchestration",
+                        "Real-time monitoring & alerts",
+                        "Seamless system integration"
+                    ],
+                    benefits: [
+                        "Save time on repetitive tasks",
+                        "Reduce operational costs",
+                        "Improve accuracy & consistency",
+                        "Scale operations efficiently",
+                        "Data-driven insights",
+                        "24/7 automated operations"
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Chatbots",
+                    desc: "Deploy intelligent conversational AI chatbots to enhance customer engagement and provide 24/7 automated support.",
+                    icon: "message-circle",
+                    fullDesc: "Enhance customer experience with AI-powered chatbots that provide instant, accurate responses 24/7. Our intelligent chatbots handle customer queries, qualify leads, and provide personalized assistance at scale.",
+                    features: [
+                        "Natural language processing (NLP)",
+                        "Multi-platform deployment",
+                        "Contextual conversations",
+                        "Lead qualification automation",
+                        "CRM & database integration",
+                        "Analytics & performance tracking"
+                    ],
+                    benefits: [
+                        "24/7 customer support",
+                        "Instant response times",
+                        "Reduced support costs",
+                        "Improved customer satisfaction",
+                        "Automated lead generation",
+                        "Multilingual support"
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Logo Design",
+                    desc: "Create memorable, professional logos that capture your brand essence and leave a lasting impression.",
+                    icon: "palette",
+                    fullDesc: "Your logo is the face of your brand. We create unique, memorable logos that perfectly capture your brand's personality and values, ensuring you stand out in a crowded marketplace.",
+                    features: [
+                        "Custom logo concepts",
+                        "Multiple design iterations",
+                        "Vector file formats (AI, SVG, EPS)",
+                        "Color & typography guidance",
+                        "Brand style guide",
+                        "Unlimited revisions"
+                    ],
+                    benefits: [
+                        "Strong brand identity",
+                        "Professional appearance",
+                        "Memorable visual impact",
+                        "Versatile across all media",
+                        "Trademark-ready designs",
+                        "Complete file ownership"
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Poster Making",
+                    desc: "Design eye-catching posters and promotional materials that effectively communicate your message and captivate audiences.",
+                    icon: "image",
+                    fullDesc: "Make a bold statement with professionally designed posters and promotional materials. We create visually stunning designs that grab attention, communicate your message clearly, and drive action.",
+                    features: [
+                        "Custom poster designs",
+                        "Print & digital formats",
+                        "High-resolution output",
+                        "Brand-aligned aesthetics",
+                        "Multiple size variations",
+                        "Fast turnaround time"
+                    ],
+                    benefits: [
+                        "Eye-catching visuals",
+                        "Clear message delivery",
+                        "Increased event attendance",
+                        "Professional marketing materials",
+                        "Print-ready files",
+                        "Social media ready"
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "SEO",
+                    desc: "Boost your online visibility and rankings with strategic SEO optimization to drive organic traffic and growth.",
+                    icon: "trending-up",
+                    fullDesc: "Dominate search engine results and drive qualified organic traffic to your website. Our comprehensive SEO strategies combine technical optimization, content strategy, and link building to improve your rankings and visibility.",
+                    features: [
+                        "Comprehensive SEO audit",
+                        "Keyword research & strategy",
+                        "On-page optimization",
+                        "Technical SEO improvements",
+                        "Link building campaigns",
+                        "Monthly performance reports"
+                    ],
+                    benefits: [
+                        "Higher search rankings",
+                        "Increased organic traffic",
+                        "Better conversion rates",
+                        "Long-term ROI",
+                        "Competitive advantage",
+                        "Measurable results"
+                    ]
+                }
+            ]
+        };
+
+        function renderServices() {
+            const grid = document.getElementById('service-grid');
+            const data = servicesData.en;
+            const learnMoreText = "Learn More";
+
+            if (grid) {
+                grid.innerHTML = data.map(s => `
+                    <div class="stat-card p-4 md:p-8 group cursor-pointer h-full flex flex-col" onclick="openServiceModal(${s.id})">
+                        <div class="w-8 h-8 md:w-10 md:h-10 bg-red-600/10 rounded-lg md:rounded-xl flex items-center justify-center mb-3 md:mb-6 group-hover:bg-red-600 transition-colors shrink-0">
+                            <i data-lucide="${s.icon}" class="w-4 h-4 md:w-5 md:h-5 text-red-600 group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-xs md:text-xl font-bold mb-2 md:mb-3 leading-tight shrink-0">${s.title}</h3>
+                        <p class="text-gray-500 text-[9px] md:text-xs leading-relaxed mb-3 md:mb-6 line-clamp-3 flex-grow">${s.desc}</p>
+                        <div class="flex items-center gap-1 md:gap-2 text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-red-500 group-hover:gap-2 md:group-hover:gap-3 transition-all mt-auto">
+                            ${learnMoreText} <i data-lucide="arrow-right" class="w-3 h-3 md:w-3.5 md:h-3.5"></i>
+                        </div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+        }
+
+        function openServiceModal(id) {
+            const service = servicesData.en.find(s => s.id === id);
+            if (!service) return;
+
+            document.getElementById('modal-icon').setAttribute('data-lucide', service.icon);
+            document.getElementById('modal-title').innerText = service.title;
+            document.getElementById('modal-desc').innerText = service.fullDesc;
+
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = service.features.map(f => `
+                <li class="flex items-center gap-3 text-gray-400 text-sm md:text-base">
+                    <i data-lucide="check-circle" class="w-5 h-5 text-red-600 shrink-0"></i>
+                    ${f}
+                </li>
+            `).join('');
+
+            const benefitsGrid = document.getElementById('modal-benefits');
+            benefitsGrid.innerHTML = service.benefits.map(b => `
+                <div class="flex items-center gap-3 text-gray-400 text-sm md:text-base bg-white/5 p-3 rounded-lg">
+                    <i data-lucide="star" class="w-4 h-4 text-yellow-500 shrink-0"></i>
+                    ${b}
+                </div>
+            `).join('');
+
+            document.getElementById('modal-cta-service').innerText = service.title;
+
+            const modal = document.getElementById('service-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const nav = document.querySelector('nav');
+            if (nav) {
+                nav.style.display = 'none';
+            }
+
+            lucide.createIcons();
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('service-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+
+            const nav = document.querySelector('nav');
+            if (nav) {
+                nav.style.display = '';
+            }
+        }
+
+        // Initialize Services
+        window.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+        });
+    </script>
+    <script src="theme.js"></script>
+    <script>
+    </script>
+</body>
+
+</html>

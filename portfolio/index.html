@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monarch Studios | Premium Freelance Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body>
+
+    <nav class="fixed top-0 left-0 right-0 z-[100] px-4 md:px-6 py-4 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 onclick="showView('home')"
+                class="text-lg sm:text-xl md:text-xl lg:text-3xl font-900 tracking-tighter cursor-pointer flex items-center gap-2 shrink-0 relative z-[102]">
+                <img src="assets/logo.png" alt="Monarch Logo"
+                    class="h-6 w-6 sm:h-8 sm:w-8 md:h-8 md:w-8 lg:h-10 lg:w-10 rounded-full object-cover">
+                <span class="whitespace-nowrap"><span class="text-[#E31E24]">MONARCH</span> STUDIOS</span>
+            </h1>
+
+            <div
+                class="hidden md:flex md:gap-4 lg:gap-10 text-[10px] md:text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.1em] lg:tracking-[0.2em] text-gray-400 shrink-0">
+                <a href="index.html" class="text-white transition-colors" data-i18n="nav_home">Home</a>
+                <a href="services.html" id="nav-services" class="hover:text-white transition-colors"
+                    data-i18n="nav_services">Services</a>
+                <a href="team.html" id="nav-team" class="hover:text-white transition-colors"
+                    data-i18n="nav_team">Team</a>
+                <a href="blog.html" id="nav-blog" class="hover:text-white transition-colors"
+                    data-i18n="nav_blog">Blog</a>
+                <a href="#testimonials" id="nav-testimonials" class="hover:text-white transition-colors"
+                    data-i18n="nav_testimonials">Testimonials</a>
+                <a href="#faq" id="nav-faq" class="hover:text-white transition-colors" data-i18n="nav_faq">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-2 md:gap-3 shrink-0 relative z-[102]">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()"
+                    class="bg-white/5 border border-white/10 p-2 rounded-full hover:bg-white/10 transition-colors text-white"
+                    aria-label="Toggle Theme">
+                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+
+                <a href="#contact"
+                    class="hidden md:block bg-white text-black md:px-3 md:py-1.5 lg:px-6 lg:py-2.5 rounded-full font-bold text-[10px] lg:text-xs uppercase tracking-widest hover:bg-[#E31E24] hover:text-white transition-all whitespace-nowrap">Book
+                    a call</a>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()"
+                    class="md:hidden bg-white/5 border border-white/10 p-2 rounded-full hover:bg-white/10 transition-colors text-white relative z-[102]"
+                    aria-label="Toggle Menu">
+                    <i id="mobile-menu-icon" data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div id="mobile-menu"
+                class="absolute top-full left-0 w-full mt-2 bg-[#161616] border border-white/10 rounded-3xl p-6 shadow-2xl origin-top transition-all duration-300 transform scale-y-0 opacity-0 pointer-events-none md:hidden overflow-hidden">
+                <div class="flex flex-col gap-6 text-center w-full">
+                    <a href="services.html" onclick="toggleMobileMenu()"
+                        class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                        data-i18n="nav_services">SERVICES</a>
+                    <a href="team.html" onclick="toggleMobileMenu()"
+                        class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                        data-i18n="nav_team">TEAM</a>
+                    <a href="blog.html" onclick="toggleMobileMenu()"
+                        class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                        data-i18n="nav_blog">BLOG</a>
+                    <a href="#testimonials" onclick="toggleMobileMenu()"
+                        class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                        data-i18n="nav_testimonials">TESTIMONIALS</a>
+                    <a href="#faq" onclick="toggleMobileMenu()"
+                        class="text-xl font-black heading-font tracking-widest hover:text-[#E31E24] transition-colors py-2 border-b border-white/5"
+                        data-i18n="nav_faq">FAQ</a>
+                    <div class="mt-2 w-full">
+                        <a href="#contact" onclick="toggleMobileMenu()"
+                            class="block text-center bg-white text-black px-8 py-3 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-[#E31E24] hover:text-white transition-all w-full">Book
+                            a call</a>
+                    </div>
+                </div>
+            </div>
+    </nav>
+
+    <div id="view-home" class="view-layer view-active">
+
+        <header class="max-w-7xl mx-auto px-4 md:px-6 pt-24 pb-20 md:pt-32 md:pb-32 text-center relative">
+            <div
+                class="absolute top-10 left-10 w-40 h-40 md:w-64 md:h-64 bg-red-600/10 rounded-full blur-[80px] md:blur-[120px]">
+            </div>
+
+            <span
+                class="inline-block px-4 py-1.5 rounded-full border border-white/10 text-[9px] md:text-[10px] font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase mb-6 md:mb-8 text-red-500"
+                data-i18n="hero_badge">
+                Master your digital empire
+            </span>
+
+            <h2 id="typing-container"
+                class="opacity-0 invisible transition-opacity duration-300 heading-font text-5xl sm:text-7xl md:text-8xl lg:text-[11rem] leading-[0.9] mb-8 tracking-tighter min-h-[2.3em] sm:min-h-[2em] md:min-h-[1.8em]">
+                <span id="typing-1"></span><br>
+                <span id="typing-2" class="outline-text"></span>
+            </h2>
+
+            <p class="max-w-2xl mx-auto text-gray-400 text-sm md:text-lg mb-8 md:mb-12 px-4" data-i18n="hero_desc">
+                Helping businesses thrive with innovative digital strategies, creative solutions, and measurable
+                outcomes.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+                <button
+                    class="bg-[#E31E24] px-8 py-4 md:px-10 md:py-5 rounded-2xl font-black text-lg md:text-xl heading-font tracking-widest w-full sm:w-auto hover:scale-105 transition-transform"
+                    data-i18n="hero_cta_primary" onclick="window.location.href='services.html'">Get
+                    Started</button>
+                <button
+                    class="px-8 py-4 md:px-10 md:py-5 rounded-2xl font-black text-lg md:text-xl heading-font tracking-widest border border-white/10 w-full sm:w-auto hover:bg-white/5 transition-all"
+                    data-i18n="hero_cta_secondary"
+                    onclick="document.getElementById('testimonials').scrollIntoView({behavior: 'smooth'})">Learn
+                    More</button>
+            </div>
+        </header>
+
+        <section class="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-20 md:mb-32">
+            <div class="stat-card p-6 md:p-10 text-center">
+                <h3 class="text-2xl md:text-4xl font-black mb-2">+65%</h3>
+                <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest"
+                    data-i18n="stat_roi">ROI Boost</p>
+            </div>
+            <div class="stat-card p-6 md:p-10 text-center">
+                <h3 class="text-2xl md:text-4xl font-black mb-2">2k+</h3>
+                <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest"
+                    data-i18n="stat_success">Success
+                    Stories</p>
+            </div>
+            <div class="stat-card p-6 md:p-10 text-center">
+                <h3 class="text-2xl md:text-4xl font-black mb-2">98%</h3>
+                <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest"
+                    data-i18n="stat_rate">Client
+                    Success Rate</p>
+            </div>
+            <div class="stat-card p-6 md:p-10 text-center">
+                <h3 class="text-2xl md:text-4xl font-black mb-2">$250K+</h3>
+                <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest"
+                    data-i18n="stat_revenue">Revenue
+                    Generated</p>
+            </div>
+        </section>
+
+
+        <!-- Testimonials Section -->
+        <section id="testimonials"
+            class="max-w-7xl mx-auto px-4 md:px-6 py-20 md:py-32 relative overflow-hidden hidden">
+            <!-- Testimonials content will go here -->
+        </section>
+
+
+    </div>
+
+    <div id="view-detail" class="view-layer view-hidden bg-black">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-20 md:py-24 min-h-screen flex flex-col justify-center">
+            <button onclick="showView('home')"
+                class="mb-8 md:mb-12 text-gray-500 font-bold flex items-center gap-2 hover:text-white transition-colors"
+                data-i18n="back_overview">
+                <i data-lucide="arrow-left"></i> BACK TO OVERVIEW
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
+                <div>
+                    <h2 id="det-title"
+                        class="heading-font text-5xl md:text-[8rem] lg:text-[10rem] leading-none mb-6 md:mb-8">Digital
+                        Marketing
+                    </h2>
+                    <p id="det-desc" class="text-gray-400 text-lg md:text-xl leading-relaxed mb-8 md:mb-12"></p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 mb-8 md:mb-12">
+                        <div class="border-l-2 border-red-600 pl-6">
+                            <h4 class="font-bold text-2xl mb-1">70%</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest" data-i18n="detail_stat_1">Organic
+                                Traffic Growth</p>
+                        </div>
+                        <div class="border-l-2 border-red-600 pl-6">
+                            <h4 class="font-bold text-2xl mb-1">85%</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest" data-i18n="detail_stat_2">Revenue
+                                Growth</p>
+                        </div>
+                    </div>
+
+                    <button
+                        class="bg-[#E31E24] px-8 py-4 md:px-12 md:py-5 rounded-2xl font-black heading-font text-xl md:text-2xl tracking-widest hover:scale-105 transition-transform"
+                        data-i18n="detail_cta">Book
+                        Strategy Call</button>
+                </div>
+
+                <div class="relative hidden md:block">
+                    <div class="absolute inset-0 bg-red-600/10 blur-[150px]"></div>
+                    <div class="stat-card p-12 relative z-10 border-white/10">
+                        <i data-lucide="trending-up" class="w-20 h-20 text-red-600 mb-8"></i>
+                        <h3 class="text-3xl font-black mb-4" data-i18n="detail_card_title">Results-Driven Process</h3>
+                        <p class="text-gray-400" data-i18n="detail_card_desc">We create impactful strategies, refine
+                            brand positioning, and drive
+                            real results through smart content and scalable campaigns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <footer id="contact" class="bg-black border-t border-white/5 py-12 px-6 md:py-24">
+        <div
+            class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12 text-center md:text-left">
+            <div>
+                <h4 class="text-3xl md:text-4xl font-900 mb-4 tracking-tighter"><span
+                        class="text-red-600">MONARCH</span>STUDIOS
+                </h4>
+                <p class="text-gray-500 max-w-sm mx-auto md:mx-0" data-i18n="footer_text">Subscribe to our newsletter
+                    for the latest
+                    marketing insights, trends,
+                    and growth strategies.</p>
+
+                <div class="flex gap-6 mt-8 justify-center md:justify-start">
+                    <a href="https://www.linkedin.com/in/monarch-studios-8b0b543b0" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="javascript:void(0)"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10 cursor-default opacity-50">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/monarchstudios10?igsh=eHN1aWNjNjVkNW03" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="javascript:void(0)"
+                        class="text-gray-500 hover:text-[#E31E24] transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10 cursor-default opacity-50">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+
+                </div>
+            </div>
+            <div
+                class="w-full max-w-md flex flex-col sm:flex-row gap-2 bg-white/5 rounded-2xl p-2 border border-white/10">
+                <input type="text" placeholder="Your email address" id="email-input"
+                    class="bg-transparent flex-1 px-4 py-3 outline-none text-sm text-center sm:text-left">
+                <button
+                    class="bg-white text-black px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest flex-shrink-0"
+                    data-i18n="footer_subscribe">Subscribe</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script>
+        function showView(view) {
+            const home = document.getElementById('view-home');
+            const detail = document.getElementById('view-detail');
+            if (view === 'home') {
+                detail.classList.replace('view-active', 'view-hidden');
+                home.classList.replace('view-hidden', 'view-active');
+            } else {
+                home.classList.replace('view-active', 'view-hidden');
+                detail.classList.replace('view-hidden', 'view-active');
+            }
+        }
+
+
+
+        // Typing Animation Control
+        let animationController = new AbortController();
+
+        async function typeWriter() {
+            // Cancel previous run found
+            animationController.abort();
+            animationController = new AbortController();
+            const signal = animationController.signal;
+
+            const text1 = "YOUR GROWTH,";
+            const text2 = "OUR MISSION";
+            const el1 = document.getElementById('typing-1');
+            const el2 = document.getElementById('typing-2');
+            const container = document.getElementById('typing-container');
+
+            if (!el1 || !el2) return;
+
+            // Make container visible at the exact moment typing starts
+            if (container) {
+                container.classList.remove('opacity-0', 'invisible');
+            }
+
+            try {
+                while (!signal.aborted) {
+                    // Initial state
+                    el1.textContent = "";
+                    el2.textContent = "";
+
+                    // Type first line
+                    el1.classList.add('typing-cursor');
+                    for (let i = 0; i < text1.length; i++) {
+                        if (signal.aborted) return;
+                        const char = text1.charAt(i);
+                        el1.textContent += char;
+
+                        let delay = Math.random() * 80 + 50;
+                        if (char === ',') delay += 400;
+                        await new Promise(r => setTimeout(r, delay));
+                    }
+                    el1.classList.remove('typing-cursor');
+
+                    // Type second line
+                    el2.classList.add('typing-cursor');
+                    for (let i = 0; i < text2.length; i++) {
+                        if (signal.aborted) return;
+                        const char = text2.charAt(i);
+                        el2.textContent += char;
+
+                        let delay = Math.random() * 80 + 50;
+                        await new Promise(r => setTimeout(r, delay));
+                    }
+
+                    // Pause before restarting
+                    await new Promise(r => setTimeout(r, 3000));
+                    el2.classList.remove('typing-cursor');
+                }
+            } catch (e) {
+                // Ignore abort errors
+            }
+        }
+
+        function restartTypingAnimation() {
+            // Basic check to see if we should start it (is visible)
+            const el1 = document.getElementById('typing-1');
+            if (el1 && el1.offsetParent !== null) {
+                typeWriter();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Start typing when visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        typeWriter();
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const el1 = document.getElementById('typing-1');
+            if (el1) observer.observe(el1.parentElement);
+        });
+
+    </script>
+</body>
+
+</html>
